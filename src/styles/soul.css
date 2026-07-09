@@ -1,0 +1,287 @@
+/* ============================================================
+   浮光掠影 — Soul Dialogue Styles (精神永续)
+   Intimate, warm interface for conversing with an elder across time
+   ============================================================ */
+
+.soul-view {
+  padding-top: calc(var(--nav-height) + var(--space-8));
+  padding-bottom: var(--space-16);
+}
+
+/* --- Cross-temporal Push Notification --- */
+.soul-push {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  margin-bottom: var(--space-10);
+}
+
+.soul-push-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.soul-push-title {
+  font-family: var(--font-epitaph);
+  font-size: var(--text-xl);
+  color: var(--gold-glow);
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-2);
+}
+
+.soul-push-message {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--paper-aged);
+  line-height: 1.8;
+  margin-bottom: var(--space-3);
+}
+
+.soul-push-full {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid rgba(181, 142, 54, 0.15);
+}
+
+.soul-push-full p {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--paper-aged);
+  line-height: 1.9;
+  margin-bottom: var(--space-3);
+}
+
+/* --- Portrait / Light Frame --- */
+.soul-portrait {
+  text-align: center;
+  margin-bottom: var(--space-10);
+}
+
+.soul-frame {
+  width: 160px;
+  height: 160px;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.soul-frame-glow {
+  position: absolute;
+  inset: -20px;
+  border-radius: var(--radius-full);
+  background: radial-gradient(circle, rgba(181, 142, 54, 0.15), transparent 70%);
+  pointer-events: none;
+}
+
+.soul-frame-inner {
+  width: 120px;
+  height: 120px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--gold-seal);
+  background: linear-gradient(135deg, var(--ink-dark), var(--ink-medium));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 0 30px rgba(181, 142, 54, 0.2),
+              inset 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Abstract portrait silhouette */
+.soul-avatar {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.soul-avatar-silhouette {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.soul-avatar-head {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ink-wash), var(--ink-light));
+  opacity: 0.6;
+}
+
+.soul-avatar-body {
+  width: 44px;
+  height: 30px;
+  border-radius: 12px 12px 0 0;
+  background: var(--ink-wash);
+  opacity: 0.4;
+}
+
+/* Status indicator */
+.soul-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.soul-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--jade);
+  animation: pulse-glow 2s ease-in-out infinite;
+  box-shadow: 0 0 8px rgba(45, 155, 92, 0.4);
+}
+
+/* --- Chat Interface --- */
+.soul-chat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.soul-chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-height: 500px;
+  overflow-y: auto;
+  padding: var(--space-4);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-xl);
+  background: rgba(10, 10, 15, 0.3);
+  scroll-behavior: smooth;
+}
+
+.soul-chat-messages::-webkit-scrollbar {
+  width: 4px;
+}
+
+.soul-chat-messages::-webkit-scrollbar-thumb {
+  background: var(--ink-light);
+  border-radius: 2px;
+}
+
+/* Override chat bubble styles for this context */
+.soul-chat-messages .chat-bubble--entity {
+  max-width: 85%;
+}
+
+.soul-chat-messages .chat-bubble--entity p {
+  font-size: var(--text-sm);
+  line-height: 1.9;
+}
+
+.soul-chat-messages .chat-bubble--user {
+  max-width: 70%;
+}
+
+/* Typing bubble override */
+.typing-bubble {
+  padding: var(--space-3) var(--space-4);
+  width: fit-content;
+}
+
+/* --- Suggestion Chips --- */
+.soul-suggestions {
+  padding: var(--space-3) 0;
+}
+
+.soul-suggestion-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.soul-chip {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--paper-aged);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+  white-space: nowrap;
+}
+
+.soul-chip:hover:not(:disabled) {
+  background: var(--glass-bg-heavy);
+  border-color: var(--gold-seal);
+  color: var(--gold-glow);
+  transform: translateY(-1px);
+}
+
+.soul-chip:disabled {
+  cursor: default;
+}
+
+/* --- Input Area --- */
+.soul-input-area {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  position: sticky;
+  bottom: var(--space-4);
+}
+
+.soul-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--paper);
+  padding: var(--space-2) var(--space-3);
+  outline: none;
+}
+
+.soul-input::placeholder {
+  color: var(--ink-wash);
+  font-family: var(--font-ui);
+}
+
+.soul-send-btn {
+  flex-shrink: 0;
+  padding: var(--space-2) var(--space-5);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .soul-push {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .soul-frame {
+    width: 130px;
+    height: 130px;
+  }
+
+  .soul-frame-inner {
+    width: 100px;
+    height: 100px;
+  }
+
+  .soul-chat-messages {
+    max-height: 400px;
+  }
+
+  .soul-suggestion-chips {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: var(--space-2);
+  }
+
+  .soul-chip {
+    flex-shrink: 0;
+  }
+}

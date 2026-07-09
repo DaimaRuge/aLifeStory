@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>浮光掠影 — 数字生命体系统</title>
+  <meta name="description" content="以数字之骨，淬精神之魂。捕捉浮光碎影，重构数字灵魂，让生命可沉淀、精神可对话、文明可传承。" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Google Fonts: Classical Chinese Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@200;300;400;500;600;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Ambient particle canvas (always rendered behind content) -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Navigation shell -->
+  <nav id="main-nav" class="navbar" role="navigation" aria-label="主导航">
+    <!-- Populated by navbar.js -->
+  </nav>
+
+  <!-- Main application viewport -->
+  <main id="app" role="main">
+    <!-- Views are rendered here by the router -->
+  </main>
+
+  <!-- Background ambient audio (optional, user-triggered) -->
+  <div id="ambient-controls" class="ambient-controls" aria-label="环境音控制">
+    <!-- Populated by main.js -->
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+/* ============================================================
+   浮光掠影 — Epitaph Styles (传神四维墓志铭)
+   The most solemn, reverent page in the application
+   ============================================================ */
+
+.epitaph-view {
+  padding-top: calc(var(--nav-height) + var(--space-12));
+  padding-bottom: var(--space-12);
+}
+
+.epitaph-header {
+  text-align: center;
+  margin-bottom: var(--space-8);
+}
+
+.epitaph-header h1 {
+  margin-bottom: var(--space-4);
+}
+
+/* --- Family Tree --- */
+.epitaph-lineage {
+  padding: var(--space-8);
+  margin-bottom: var(--space-10);
+}
+
+.family-tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.family-generation {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.family-connector {
+  font-family: var(--font-ui);
+  color: var(--gold-seal);
+  opacity: 0.4;
+  font-size: var(--text-xl);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.family-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  min-width: 120px;
+  text-align: center;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.family-node:hover {
+  border-color: var(--glass-border-gold);
+}
+
+.family-node-label {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--ink-wash);
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-1);
+}
+
+.family-node-name {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--paper);
+  font-weight: 500;
+}
+
+.family-node-note {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--ink-wash);
+  margin-top: var(--space-1);
+}
+
+/* Node variants */
+.family-node--subject {
+  border-color: var(--gold-seal);
+  background: rgba(181, 142, 54, 0.08);
+}
+
+.family-node--subject .family-node-name {
+  color: var(--gold-glow);
+  font-size: var(--text-lg);
+  font-family: var(--font-epitaph);
+  letter-spacing: 0.1em;
+}
+
+.family-node--spouse {
+  border-color: rgba(154, 31, 34, 0.3);
+}
+
+.family-node--ancestor {
+  opacity: 0.8;
+}
+
+/* --- Metadata Grid --- */
+.epitaph-metadata {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-10);
+}
+
+.epitaph-meta-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-3);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.epitaph-meta-label {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--gold-seal);
+  letter-spacing: 0.15em;
+  margin-bottom: var(--space-1);
+}
+
+.epitaph-meta-value {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--paper);
+  text-align: center;
+}
+
+/* --- 志 Narrative Text --- */
+.epitaph-zhi-text {
+  margin-bottom: var(--space-8);
+}
+
+.epitaph-zhi-text p {
+  margin-bottom: var(--space-6);
+}
+
+/* --- 铭 Verse Section --- */
+.epitaph-ming {
+  padding: var(--space-12) 0;
+}
+
+.ming-verse-container {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-12) var(--space-8);
+  background: linear-gradient(
+    180deg,
+    rgba(181, 142, 54, 0.04),
+    rgba(10, 10, 15, 0.3),
+    rgba(181, 142, 54, 0.04)
+  );
+  border: 1px solid rgba(181, 142, 54, 0.12);
+  border-radius: var(--radius-xl);
+  margin-bottom: var(--space-10);
+  overflow-x: auto;
+}
+
+.ming-verse {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ming-line {
+  font-family: var(--font-epitaph);
+  font-size: var(--text-2xl);
+  color: var(--gold-glow);
+  letter-spacing: 0.3em;
+  line-height: 2;
+  text-align: center;
+}
+
+.ming-line:empty {
+  height: var(--space-4);
+}
+
+/* --- Final Seal --- */
+.epitaph-seal-area {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-8) 0;
+}
+
+.epitaph-final-seal {
+  opacity: 0;
+  font-size: var(--text-3xl);
+  width: 90px;
+  height: 90px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .epitaph-metadata {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .family-generation {
+    gap: var(--space-2);
+  }
+
+  .family-node {
+    min-width: 100px;
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .ming-line {
+    font-size: var(--text-xl);
+    letter-spacing: 0.2em;
+  }
+}

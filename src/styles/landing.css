@@ -1,0 +1,246 @@
+/* ============================================================
+   浮光掠影 — Landing Page Styles
+   ============================================================ */
+
+/* --- Hero Section --- */
+.landing-hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.landing-hero-inner {
+  text-align: center;
+  padding: var(--space-8);
+  position: relative;
+  z-index: 1;
+}
+
+.landing-title {
+  margin-bottom: var(--space-6);
+}
+
+.landing-subtitle {
+  font-family: var(--font-body);
+  font-size: var(--text-2xl);
+  color: var(--paper-aged);
+  letter-spacing: 0.1em;
+  min-height: 2em;
+  margin-bottom: var(--space-4);
+}
+
+.landing-subtitle.typing-cursor::after {
+  content: '｜';
+  color: var(--gold-seal);
+  animation: cursor-blink 0.8s step-end infinite;
+  margin-left: 2px;
+}
+
+.landing-tagline {
+  font-family: var(--font-ui);
+  font-size: var(--text-lg);
+  color: var(--ink-wash);
+  letter-spacing: 0.15em;
+  margin-bottom: var(--space-10);
+}
+
+.landing-seal {
+  margin-bottom: var(--space-12);
+}
+
+/* Mist decoration */
+.landing-mist {
+  position: absolute;
+  width: 500px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  pointer-events: none;
+  animation: mist-drift 12s ease-in-out infinite;
+}
+
+.landing-mist--left {
+  top: 20%;
+  left: -10%;
+  background: radial-gradient(ellipse, var(--gold-seal), transparent 70%);
+}
+
+.landing-mist--right {
+  bottom: 20%;
+  right: -10%;
+  background: radial-gradient(ellipse, var(--ink-light), transparent 70%);
+  animation-delay: -6s;
+}
+
+/* Scroll hint */
+.landing-scroll-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  color: var(--ink-wash);
+  transition: color var(--duration-fast) var(--ease-out);
+  animation: fade-in 2s ease-in forwards;
+  animation-delay: 3s;
+  opacity: 0;
+}
+
+.landing-scroll-hint:hover {
+  color: var(--gold-seal);
+}
+
+.landing-scroll-text {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  letter-spacing: 0.2em;
+}
+
+.landing-scroll-arrow {
+  font-size: var(--text-xl);
+  animation: float-scroll 2s ease-in-out infinite;
+}
+
+@keyframes float-scroll {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(8px); }
+}
+
+/* --- Mission Section --- */
+.landing-mission {
+  padding: var(--space-24) 0;
+}
+
+.landing-mission h2 {
+  text-align: center;
+  margin-bottom: var(--space-10);
+}
+
+/* --- Paradigm Cards --- */
+.landing-paradigms {
+  padding: var(--space-16) 0 var(--space-24);
+}
+
+.landing-paradigms h2 {
+  text-align: center;
+  margin-bottom: var(--space-4);
+}
+
+.paradigm-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-8);
+}
+
+.paradigm-card {
+  text-align: center;
+  padding: var(--space-10) var(--space-6);
+}
+
+.paradigm-icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-4);
+  filter: drop-shadow(0 0 12px rgba(181, 142, 54, 0.3));
+}
+
+.paradigm-title {
+  font-family: var(--font-body);
+  font-size: var(--text-xl);
+  color: var(--paper);
+  margin-bottom: var(--space-2);
+}
+
+.paradigm-subtitle {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-4);
+  letter-spacing: 0.1em;
+}
+
+.paradigm-desc {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--ink-wash);
+  line-height: 1.8;
+  margin-bottom: var(--space-4);
+}
+
+.paradigm-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+/* --- Demo Character Intro --- */
+.landing-demo {
+  padding: var(--space-16) 0 var(--space-24);
+}
+
+.landing-demo h2 {
+  text-align: center;
+  margin-bottom: var(--space-8);
+}
+
+.landing-demo-card {
+  padding: var(--space-8);
+}
+
+.landing-demo-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.landing-demo-seal {
+  flex-shrink: 0;
+}
+
+.landing-demo-info h3 {
+  font-family: var(--font-epitaph);
+  font-size: var(--text-3xl);
+  color: var(--gold-glow);
+  letter-spacing: 0.12em;
+}
+
+.landing-demo-cta {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: center;
+  margin-top: var(--space-8);
+}
+
+/* --- Footer --- */
+.landing-footer {
+  padding: var(--space-16) 0 var(--space-8);
+  text-align: center;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .paradigm-cards {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .landing-demo-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .landing-demo-cta {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .landing-mist {
+    width: 300px;
+    height: 200px;
+  }
+}

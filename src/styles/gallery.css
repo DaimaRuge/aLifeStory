@@ -1,0 +1,493 @@
+/* ============================================================
+   浮光掠影 — Gallery Styles (映画初现)
+   ============================================================ */
+
+.gallery-view {
+  padding-top: calc(var(--nav-height) + var(--space-12));
+  padding-bottom: var(--space-24);
+}
+
+.gallery-header {
+  text-align: center;
+  margin-bottom: var(--space-12);
+}
+
+.gallery-header h1 {
+  margin-bottom: var(--space-3);
+}
+
+.gallery-restoration h2,
+.gallery-film h2,
+.gallery-gene h2 {
+  text-align: center;
+  font-family: var(--font-epitaph);
+  font-size: var(--text-3xl);
+  color: var(--paper);
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-2);
+}
+
+.gallery-restoration > .text-muted,
+.gallery-film > .text-muted,
+.gallery-gene > .text-muted {
+  text-align: center;
+  margin-bottom: var(--space-8);
+}
+
+/* --- Restoration Grid --- */
+.restoration-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+.restoration-card {
+  padding: var(--space-5);
+}
+
+.restoration-before,
+.restoration-after {
+  margin-bottom: var(--space-3);
+}
+
+/* Photo placeholder CSS art */
+.photo-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Old photo treatment */
+.photo-old {
+  background: linear-gradient(135deg, #8B7355, #A0906B, #6B5B3F);
+  filter: sepia(0.6) contrast(0.7) brightness(0.8) saturate(0.5);
+}
+
+.photo-old--family {
+  background: linear-gradient(180deg, #8B7355 0%, #A0906B 40%, #6B5B3F 100%);
+}
+
+.photo-old--portrait {
+  background: radial-gradient(circle at 50% 40%, #9B8B6B, #6B5B3F);
+}
+
+.photo-old--landscape {
+  background: linear-gradient(180deg, #7B8B6B 0%, #6B7B5B 40%, #5B6B4F 70%, #8B7B5F 100%);
+}
+
+.photo-noise {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.3'/%3E%3C/svg%3E");
+  opacity: 0.4;
+  mix-blend-mode: multiply;
+}
+
+.photo-scratch {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.photo-scratch--1 {
+  width: 1px;
+  height: 70%;
+  top: 10%;
+  left: 30%;
+  transform: rotate(5deg);
+}
+
+.photo-scratch--2 {
+  width: 1px;
+  height: 50%;
+  top: 20%;
+  right: 25%;
+  transform: rotate(-3deg);
+}
+
+/* Photo art shapes (silhouettes) */
+.photo-art {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-art--family::before {
+  content: '';
+  width: 60%;
+  height: 50%;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 30% 30% 0 0;
+  margin-top: 20%;
+}
+
+.photo-art--portrait::before {
+  content: '';
+  width: 35%;
+  height: 40%;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 50% 50% 30% 30%;
+  margin-top: -10%;
+}
+
+.photo-art--landscape::before {
+  content: '';
+  width: 80%;
+  height: 30%;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 50% 60% 0 0;
+  margin-top: 30%;
+}
+
+/* Restored photo treatment */
+.photo-restored {
+  filter: none;
+}
+
+.photo-restored--family {
+  background: linear-gradient(180deg, #C5B896 0%, #D4C4A0 40%, #A89878 100%);
+}
+
+.photo-restored--portrait {
+  background: radial-gradient(circle at 50% 40%, #D4C4A0, #A89878);
+}
+
+.photo-restored--landscape {
+  background: linear-gradient(180deg, #7BA07B 0%, #8BAB7B 40%, #6B8B5F 70%, #C5B896 100%);
+}
+
+.photo-restored-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 4s linear infinite;
+}
+
+.restoration-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-seal);
+  padding: var(--space-2) 0;
+}
+
+.restoration-label {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--ink-wash);
+  text-align: center;
+  margin-top: var(--space-2);
+}
+
+.restoration-meta {
+  text-align: center;
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.restoration-title {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--paper);
+  margin-bottom: var(--space-1);
+}
+
+.restoration-desc {
+  font-size: var(--text-xs);
+}
+
+/* --- Film Strip --- */
+.film-strip {
+  display: flex;
+  gap: var(--space-4);
+  overflow-x: auto;
+  padding: var(--space-4) var(--space-2);
+  margin-bottom: var(--space-8);
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.film-strip::-webkit-scrollbar {
+  height: 4px;
+}
+
+.film-strip::-webkit-scrollbar-thumb {
+  background: var(--ink-light);
+  border-radius: 2px;
+}
+
+.film-frame {
+  flex: 0 0 auto;
+  width: 110px;
+  text-align: center;
+  scroll-snap-align: start;
+  animation: fade-in-up var(--duration-normal) var(--ease-out) forwards;
+  opacity: 0;
+}
+
+.film-frame-image {
+  width: 100px;
+  height: 130px;
+  margin: 0 auto var(--space-2);
+  border: 2px solid var(--ink-light);
+  border-radius: var(--radius-md);
+  background: var(--ink-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.film-frame:hover .film-frame-image {
+  border-color: var(--gold-seal);
+}
+
+/* CSS silhouette art for different ages */
+.film-silhouette {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.silhouette-head {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ink-wash);
+  opacity: 0.5;
+}
+
+.silhouette-body {
+  width: 30px;
+  height: 40px;
+  border-radius: 6px 6px 0 0;
+  background: var(--ink-wash);
+  opacity: 0.4;
+}
+
+.film-silhouette--youth .silhouette-head { width: 20px; height: 20px; }
+.film-silhouette--youth .silhouette-body { width: 22px; height: 32px; }
+.film-silhouette--young .silhouette-head { width: 22px; height: 22px; }
+.film-silhouette--young .silhouette-body { width: 28px; height: 38px; }
+.film-silhouette--middle .silhouette-body { width: 34px; height: 42px; }
+.film-silhouette--mature .silhouette-body { width: 32px; height: 40px; }
+.film-silhouette--elder .silhouette-head { opacity: 0.35; }
+.film-silhouette--elder .silhouette-body { width: 28px; height: 36px; opacity: 0.3; border-radius: 8px 8px 0 0; }
+
+.film-frame-age {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--gold-seal);
+}
+
+.film-frame-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--ink-wash);
+  margin-top: 2px;
+}
+
+/* --- Film Player Mockup --- */
+.film-player {
+  max-width: 700px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.film-player-screen {
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(
+    135deg,
+    var(--ink-deepest),
+    var(--ink-dark),
+    rgba(181, 142, 54, 0.05)
+  );
+  position: relative;
+}
+
+.film-player-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  transition: opacity var(--duration-normal) var(--ease-out);
+}
+
+.film-player-overlay--active {
+  opacity: 0.3;
+}
+
+.film-play-btn {
+  background: none;
+  border: none;
+  color: var(--gold-seal);
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out);
+}
+
+.film-play-btn:hover {
+  transform: scale(1.15);
+  color: var(--gold-glow);
+}
+
+.film-player-title {
+  font-family: var(--font-epitaph);
+  font-size: var(--text-xl);
+  color: var(--paper-aged);
+  letter-spacing: 0.1em;
+}
+
+.film-player-duration {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--ink-wash);
+}
+
+.film-player-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.film-time-current,
+.film-time-total {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--ink-wash);
+  min-width: 3em;
+}
+
+.film-scrubber {
+  flex: 1;
+  height: 4px;
+  background: var(--ink-medium);
+  border-radius: 2px;
+  position: relative;
+  overflow: visible;
+}
+
+.film-scrubber-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold-seal), var(--gold-glow));
+  border-radius: 2px;
+  transition: width 50ms linear;
+}
+
+.film-scrubber-handle {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 10px;
+  height: 10px;
+  background: var(--gold-glow);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: left 50ms linear;
+  box-shadow: 0 0 6px rgba(181, 142, 54, 0.4);
+}
+
+/* --- Gene Reconstruction --- */
+.gallery-gene {
+  padding: var(--space-8) 0 var(--space-16);
+}
+
+.gene-demo {
+  padding: var(--space-8);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.gene-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.gene-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  min-width: 130px;
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--paper-aged);
+}
+
+.gene-node-ai {
+  border-color: var(--glass-border-gold);
+  background: rgba(181, 142, 54, 0.06);
+  color: var(--gold-glow);
+}
+
+.gene-node-icon {
+  color: var(--ink-wash);
+}
+
+.gene-node-ai .gene-node-icon {
+  color: var(--gold-seal);
+}
+
+.gene-arrow {
+  color: var(--gold-seal);
+  opacity: 0.6;
+}
+
+.gene-demo-note {
+  text-align: center;
+  margin-top: var(--space-6);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .restoration-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .gene-flow {
+    flex-direction: column;
+  }
+
+  .gene-arrow {
+    transform: rotate(90deg);
+  }
+
+  .film-frame {
+    width: 90px;
+  }
+
+  .film-frame-image {
+    width: 80px;
+    height: 104px;
+  }
+}

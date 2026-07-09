@@ -1,0 +1,264 @@
+/* ============================================================
+   浮光掠影 — Biography Styles (家族史记列传)
+   ============================================================ */
+
+.biography-view {
+  padding-top: calc(var(--nav-height) + var(--space-12));
+  padding-bottom: var(--space-12);
+}
+
+.biography-header {
+  text-align: center;
+  margin-bottom: var(--space-6);
+}
+
+.biography-header h1 {
+  margin-bottom: var(--space-4);
+}
+
+/* --- Virtue Grid --- */
+.virtue-summary {
+  padding: var(--space-8) 0;
+}
+
+.virtue-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+
+.virtue-card {
+  text-align: center;
+  padding: var(--space-6);
+}
+
+.virtue-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.virtue-card-icon {
+  font-size: 1.5rem;
+}
+
+.virtue-card-tag {
+  font-family: var(--font-epitaph);
+  font-size: var(--text-xl);
+  color: var(--jade);
+  letter-spacing: 0.12em;
+}
+
+.virtue-card-category {
+  margin-bottom: var(--space-3);
+}
+
+.virtue-card-chain {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--paper-aged);
+  line-height: 1.8;
+  margin-bottom: var(--space-4);
+}
+
+/* --- Biography Slices --- */
+.biography-slices {
+  padding: var(--space-8) 0;
+}
+
+.biography-slice {
+  position: relative;
+  padding-left: var(--space-12);
+  margin-bottom: var(--space-6);
+}
+
+.biography-slice-number {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-epitaph);
+  font-size: var(--text-xl);
+  color: var(--gold-seal);
+  border: 1px solid rgba(181, 142, 54, 0.3);
+  border-radius: var(--radius-md);
+  background: rgba(181, 142, 54, 0.06);
+}
+
+.biography-slice-header {
+  margin-bottom: var(--space-6);
+}
+
+.biography-slice-period {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--gold-seal);
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: var(--space-2);
+}
+
+.biography-slice-title {
+  font-family: var(--font-epitaph);
+  font-size: var(--text-3xl);
+  color: var(--paper);
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-2);
+}
+
+.biography-slice-subtitle {
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  color: var(--ink-wash);
+}
+
+.biography-slice-body {
+  margin-bottom: var(--space-8);
+}
+
+.biography-slice-body p {
+  margin-bottom: var(--space-4);
+}
+
+/* --- Crisis / Choice Analysis --- */
+.biography-slice-analysis {
+  padding: var(--space-6);
+  margin-bottom: var(--space-4);
+  border-left: 3px solid var(--gold-seal);
+}
+
+.crisis-choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  margin-bottom: var(--space-4);
+}
+
+.crisis-label, .choice-label {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.crisis-label { color: var(--cinnabar-glow); }
+.choice-label { color: var(--jade); }
+
+.crisis-block p, .choice-block p {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--paper-aged);
+  line-height: 1.8;
+}
+
+.slice-virtue-tags {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* --- Evidence Panel --- */
+.biography-slice-evidence {
+  margin-top: var(--space-2);
+}
+
+.evidence-panel {
+  padding: var(--space-4) var(--space-5);
+  margin-top: var(--space-3);
+  background: rgba(181, 142, 54, 0.04);
+  border: 1px solid rgba(181, 142, 54, 0.1);
+  border-radius: var(--radius-lg);
+}
+
+.evidence-quote {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--paper-aged);
+  padding-left: var(--space-4);
+  border-left: 2px solid rgba(181, 142, 54, 0.3);
+  margin-bottom: var(--space-3);
+  line-height: 1.8;
+}
+
+.evidence-quote:last-of-type {
+  margin-bottom: 0;
+}
+
+/* --- 太史公曰 --- */
+.taishigong-section {
+  padding: var(--space-12) 0;
+}
+
+.taishigong-inner {
+  position: relative;
+  padding: var(--space-12) var(--space-8);
+  background: linear-gradient(
+    135deg,
+    rgba(181, 142, 54, 0.04),
+    rgba(10, 10, 15, 0.5),
+    rgba(181, 142, 54, 0.04)
+  );
+  border: 1px solid rgba(181, 142, 54, 0.15);
+  border-radius: var(--radius-xl);
+}
+
+.taishigong-seal-wrap {
+  text-align: center;
+  margin-bottom: var(--space-6);
+}
+
+.taishigong-seal {
+  display: inline-flex;
+  opacity: 0;
+}
+
+.taishigong-text {
+  font-size: var(--text-lg);
+  text-align: left;
+  text-indent: 2em;
+  letter-spacing: 0.08em;
+  line-height: 2.2;
+}
+
+.taishigong-text::before,
+.taishigong-text::after {
+  width: 80px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .virtue-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .crisis-choice-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .biography-slice {
+    padding-left: var(--space-8);
+  }
+
+  .biography-slice-number {
+    width: 32px;
+    height: 32px;
+    font-size: var(--text-base);
+  }
+
+  .biography-slice-title {
+    font-size: var(--text-2xl);
+  }
+}
